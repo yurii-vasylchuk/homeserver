@@ -1,0 +1,89 @@
+namespace: telegraph
+
+image:
+  repository: "ghcr.io"
+  pullPolicy: IfNotPresent
+  pullSecrets:
+    ghcr: ghcr-image-pull-secret
+
+backend:
+  replicaCount: 1
+  tag: "yurii-vasylchuk/telegraph-backend"
+  version: "0.0.1"
+  service:
+    type: ClusterIP
+    port: 8080
+  ingress:
+    enabled: true
+    host: 'api.telegraph.vasylchuk.org.ua'
+  resources:
+    limits:
+      cpu: 400m
+      memory: 1024Mi
+    requests:
+      cpu: 200m
+      memory: 512Mi
+
+  liveness:
+    enabled: true
+    probe:
+      httpGet:
+        path: /actuator/health/liveness
+        port: 8080
+      periodSeconds: 3
+      failureThreshold: 3
+
+  startup:
+    enabled: true
+    probe:
+      httpGet:
+        path: /actuator/health/liveness
+        port: 8080
+      initialDelaySeconds: 120
+      periodSeconds: 5
+      failureThreshold: 60
+
+  readiness:
+    enabled: true
+    probe:
+      httpGet:
+        path: /actuator/health/readiness
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      failureThreshold: 60
+
+persistence:
+  reports:
+    size: 2Gi
+    storageClass: local-path
+
+applicationConfig:
+  management:
+    metrics:
+      tags:
+        environment: 'home-server'
+  spring:
+    datasource:
+      url: jdbc:postgresql://postgres.postgres:5432/telegraph
+      driver-class-name: org.postgresql.Driver
+      username: telegraph
+      hikari:
+        maximum-pool-size: 10
+        minimum-idle: 2
+  otel:
+    sdk:
+      disabled: false
+    service:
+      name: ${spring.application.name}
+    instrumentation:
+      micrometer:
+        enabled: true
+    resource:
+      attributes:
+        environment: 'home-server'
+        application: 'telegraph-backend'
+  org:
+    yvasylchuk:
+      telegraph:
+        message-date-time-format: "EEE, dd LLL. HH:mm"
