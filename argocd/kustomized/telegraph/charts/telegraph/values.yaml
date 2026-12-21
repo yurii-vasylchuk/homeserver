@@ -53,11 +53,6 @@ backend:
       periodSeconds: 5
       failureThreshold: 60
 
-persistence:
-  reports:
-    size: 2Gi
-    storageClass: local-path
-
 applicationConfig:
   management:
     metrics:

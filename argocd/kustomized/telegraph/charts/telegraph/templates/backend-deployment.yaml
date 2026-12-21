@@ -74,6 +74,3 @@ spec:
         - name: application-yaml
           configMap:
             name: {{ .Chart.Name }}-spring
-        - name: reports
-          persistentVolumeClaim:
-            claimName: {{ .Chart.Name }}-reports
