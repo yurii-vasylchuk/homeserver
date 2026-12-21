@@ -66,18 +66,6 @@ applicationConfig:
       hikari:
         maximum-pool-size: 10
         minimum-idle: 2
-  otel:
-    sdk:
-      disabled: false
-    service:
-      name: ${spring.application.name}
-    instrumentation:
-      micrometer:
-        enabled: true
-    resource:
-      attributes:
-        environment: 'home-server'
-        application: 'telegraph-backend'
   org:
     yvasylchuk:
       telegraph:
