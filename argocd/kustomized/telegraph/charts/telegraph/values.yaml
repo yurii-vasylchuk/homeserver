@@ -58,6 +58,12 @@ applicationConfig:
     metrics:
       tags:
         environment: 'home-server'
+    otlp:
+      metrics:
+        export:
+          enabled: true
+          url: "http://otel-opentelemetry-collector.infrastructure.svc:4318/v1/metrics"
+          step: 30s
   spring:
     datasource:
       url: jdbc:postgresql://postgres.postgres:5432/telegraph
