@@ -77,3 +77,6 @@ applicationConfig:
     telegram-bot:
       mode: "webhook"
       url: "https://api.vagraph.vasylchuk.org.ua/api/v1/bot/webhook/telegram"
+  logging:
+    level:
+      org.yvasylchuk.vagraph.api.bot.WebhookController: debug
