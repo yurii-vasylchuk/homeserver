@@ -1,4 +1,4 @@
-namespace: telegraph
+namespace: vagraph
 
 image:
   repository: "ghcr.io"
@@ -8,14 +8,14 @@ image:
 
 backend:
   replicaCount: 1
-  tag: "yurii-vasylchuk/telegraph-backend"
+  tag: "yurii-vasylchuk/vagraph-backend"
   version: "0.0.1"
   service:
     type: ClusterIP
     port: 8080
   ingress:
     enabled: true
-    host: 'api.telegraph.vasylchuk.org.ua'
+    host: 'api.vagraph.vasylchuk.org.ua'
   resources:
     limits:
       cpu: 400m
@@ -66,13 +66,14 @@ applicationConfig:
           step: 30s
   spring:
     datasource:
-      url: jdbc:postgresql://postgres.postgres:5432/telegraph
+      url: jdbc:postgresql://postgres.postgres:5432/vagraph
       driver-class-name: org.postgresql.Driver
-      username: telegraph
+      username: vagraph
       hikari:
         maximum-pool-size: 10
         minimum-idle: 2
-  org:
-    yvasylchuk:
-      telegraph:
-        message-date-time-format: "EEE, dd LLL. HH:mm"
+  vagraph:
+    message-date-time-format: "EEE, dd LLL. HH:mm"
+    telegram-bot:
+      mode: "webhook"
+      url: "https://api.vagraph.vasylchuk.org.ua/api/v1/bot/webhook/telegram"

@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: telegraph
+  name: vagraph
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -11,12 +11,12 @@ spec:
 
   destination:
     name: in-cluster
-    namespace: telegraph
+    namespace: vagraph
 
   source:
     repoURL: "git@github.com:yurii-vasylchuk/homeserver.git"
     targetRevision: HEAD
-    path: "argocd/kustomized/telegraph"
+    path: "argocd/kustomized/vagraph"
 
   syncPolicy:
     syncOptions:

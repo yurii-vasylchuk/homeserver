@@ -37,6 +37,16 @@ spec:
                 secretKeyRef:
                   name: {{ .Chart.Name }}-secret
                   key: 'db-password'
+            - name: 'VAGRAPH_TELEGRAM_BOT_TOKEN'
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Chart.Name }}-secret
+                  key: 'tg-token'
+            - name: 'VAGRAPH_TELEGRAM_BOT_SECRET'
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Chart.Name }}-secret
+                  key: 'tg-secret'
 
           {{- if .Values.backend.liveness.enabled }}
           {{- with .Values.backend.liveness.probe }}
